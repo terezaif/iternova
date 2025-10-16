@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IterNova - Your Professional Journey Visualized</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-teal: #5D9E91;
+            --deep-teal: #2D5A5A;
+            --warm-neutral: #F8F6F3;
+            --soft-cream: #FDFCFA;
+            --accent-coral: #E88D7D;
+            --text-dark: #2C3E3E;
+            --text-light: #7A8C8C;
+            --border-light: rgba(45, 90, 90, 0.1);
+            --shadow-subtle: 0 4px 20px rgba(45, 90, 90, 0.08);
+            --shadow-medium: 0 8px 30px rgba(45, 90, 90, 0.12);
+            --gradient-primary: linear-gradient(135deg, #5D9E91 0%, #7DB8B0 100%);
+            --gradient-secondary: linear-gradient(135deg, #E88D7D 0%, #F4A698 100%);
+            --gradient-tertiary: linear-gradient(135deg, #2D5A5A 0%, #5D9E91 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-neutral);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-teal);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 6rem;
+            background: var(--gradient-tertiary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient-secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 141, 125, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            padding: 4rem 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Journal Section */
+        .journal-prompt {
+            background: var(--soft-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .journal-prompt:hover {
+            border-color: var(--primary-teal);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .prompt-question {
+            font-weight: 600;
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .prompt-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .prompt-input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(93, 158, 145, 0.1);
+        }
+
+        /* Visualization Section */
+        .viz-container {
+            height: 300px;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Prototype Simulator */
+        .role-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .role-option {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .role-option:hover {
+            border-color: var(--primary-teal);
+            transform: translateY(-2px);
+        }
+
+        .role-option.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        .day-preview {
+            background: var(--soft-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .timeline-time {
+            font-weight: 600;
+            color: var(--primary-teal);
+            margin-right: 1rem;
+            min-width: 60px;
+        }
+
+        /* Insights Section */
+        .insight-card {
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-text {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-selector {
+                justify-content: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sample Data Toggle */
+        .sample-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .sample-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(232, 141, 125, 0.3);
+        }
+
+        /* Trust Badge */
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(93, 158, 145, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--deep-teal);
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">IterNova</div>
+                <ul class="nav-links">
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#journal">Journal</a></li>
+                    <li><a href="#prototype">Prototype</a></li>
+                    <li><a href="#visualize">Visualize</a></li>
+                    <li><a href="#insights">Insights</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Professional Evolution</h1>
+                <p>Reflect, visualize, and prototype your career journey with AI-powered insights</p>
+                <a href="#dashboard" class="cta-button">Start Your Journey</a>
+                <div class="trust-badge">
+                    <span>🔒</span>
+                    <span>Built with career psychologists and coaches</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem;">Your Digital You</h2>
+            <p style="color: var(--text-light); font-size: 1.1rem;">Track your growth, energy patterns, and career possibilities</p>
+            
+            <div class="dashboard-grid">
+                <!-- Journal Card -->
+                <div class="card slide-up">
+                    <div class="card-header">
+                        <h3 class="card-title">Today's Reflection</h3>
+                        <div class="card-icon">📝</div>
+                    </div>
+                    <div class="journal-prompt">
+                        <div class="prompt-question">What moment this week made you feel most energized?</div>
+                        <textarea class="prompt-input" placeholder="Describe the situation, your role, and what specifically energized you..."></textarea>
+                    </div>
+                    <div class="journal-prompt">
+                        <div class="prompt-question">What pattern are you noticing in your challenges?</div>
+                        <textarea class="prompt-input" placeholder="Reflect on recurring themes or situations..."></textarea>
+                    </div>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Save Reflection</button>
+                </div>
+
+                <!-- Energy Radar Card -->
+                <div class="card slide-up" style="animation-delay: 0.1s">
+                    <div class="card-header">
+                        <h3 class="card-title">Energy Patterns</h3>
+                        <div class="card-icon">⚡</div>
+                    </div>
+                    <div class="viz-container">
+                        <canvas id="energyRadar"></canvas>
+                    </div>
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">Based on your last 7 reflections</p>
+                </div>
+
+                <!-- Prototype Simulator Card -->
+                <div class="card slide-up" style="animation-delay: 0.2s">
+                    <div class="card-header">
+                        <h3 class="card-title">Prototype Your Path</h3>
+                        <div class="card-icon">🚀</div>
+                    </div>
+                    <p style="margin-bottom: 1rem;">Explore what your day might look like in a new role:</p>
+                    <div class="role-selector">
+                        <div class="role-option active">Product Manager</div>
+                        <div class="role-option">Creative Lead</div>
+                        <div class="role-option">UX Director</div>
+                        <div class="role-option">Startup Founder</div>
+                    </div>
+                    <div class="day-preview">
+                        <h4 style="margin-bottom: 1rem; color: var(--deep-teal);">A Day as Product Manager</h4>
+                        <div class="timeline-item">
+                            <span class="timeline-time">9:00 AM</span>
+                            <span>Stand-up meeting with engineering team</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">10:30 AM</span>
+                            <span>User research session - interviewing customers</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">2:00 PM</span>
+                            <span>Strategy session with leadership</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">4:30 PM</span>
+                            <span>Feature prioritization workshop</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Constellation Card -->
+                <div class="card slide-up" style="animation-delay: 0.3s">
+                    <div class="card-header">
+                        <h3 class="card-title">Skills Constellation</h3>
+                        <div class="card-icon">⭐</div>
+                    </div>
+                    <div class="viz-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">Your growing competencies</p>
+                </div>
+
+                <!-- Insights Card -->
+                <div class="card slide-up" style="animation-delay: 0.4s">
+                    <div class="card-header">
+                        <h3 class="card-title">Key Insights</h3>
+                        <div class="card-icon">💡</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-title">Energy Peak Identified</div>
+                        <div class="insight-text">You feel most energized when leading collaborative workshops and mentoring others.</div>
+                    </div>
+                    <div class="insight-card" style="background: var(--gradient-secondary);">
+                        <div class="insight-title">Growth Opportunity</div>
+                        <div class="insight-text">Consider developing your data analysis skills to complement your strategic thinking.</div>
+                    </div>
+                    <div class="insight-card" style="background: var(--gradient-tertiary);">
+                        <div class="insight-title">Pattern Alert</div>
+                        <div class="insight-text">You mention feeling drained by repetitive tasks - automation might help!</div>
+                    </div>
+                </div>
+
+                <!-- Career Timeline Card -->
+                <div class="card slide-up" style="animation-delay: 0.5s">
+                    <div class="card-header">
+                        <h3 class="card-title">Evolution Timeline</h3>
+                        <div class="card-icon">📈</div>
+                    </div>
+                    <div class="viz-container">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">Your professional growth journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Data Toggle -->
+    <button class="sample-toggle" onclick="toggleSampleData()">
+        Load Sample Data
+    </button>
+
+    <script>
+        // Energy Radar Chart
+        const energyCtx = document.getElementById('energyRadar').getContext('2d');
+        const energyRadar = new Chart(energyCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Leadership', 'Creativity', 'Analysis', 'Collaboration', 'Strategy', 'Execution'],
+                datasets: [{
+                    label: 'Current Energy',
+                    data: [85, 92, 68, 88, 75, 70],
+                    backgroundColor: 'rgba(93, 158, 145, 0.2)',
+                    borderColor: '#5D9E91',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#5D9E91',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#5D9E91'
+                }, {
+                    label: 'Ideal Energy',
+                    data: [90, 85, 80, 90, 85, 85],
+                    backgroundColor: 'rgba(232, 141, 125, 0.2)',
+                    borderColor: '#E88D7D',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#E88D7D',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#E88D7D'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            font: {
+                                family: 'Inter',
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            font: {
+                                family: 'Inter'
+                            }
+                        },
+                        pointLabels: {
+                            font: {
+                                family: 'Inter',
+                                size: 11
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Skills Chart
+        const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+        const skillsChart = new Chart(skillsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Strategic Thinking', 'User Empathy', 'Team Leadership', 'Data Analysis', 'Communication', 'Innovation'],
+                datasets: [{
+                    data: [85, 90, 82, 65, 88, 78],
+                    backgroundColor: [
+                        '#5D9E91',
+                        '#7DB8B0',
+                        '#E88D7D',
+                        '#F4A698',
+                        '#2D5A5A',
+                        '#7A8C8C'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            font: {
+                                family: 'Inter',
+                                size: 11
+                            },
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + '% proficiency';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Timeline Chart
+        const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+        const timelineChart = new Chart(timelineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Confidence Level',
+                    data: [65, 70, 75, 82, 85, 90],
+                    borderColor: '#5D9E91',
+                    backgroundColor: 'rgba(93, 158, 145, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Skill Diversity',
+                    data: [60, 65, 72, 78, 82, 88],
+                    borderColor: '#E88D7D',
+                    backgroundColor: 'rgba(232, 141, 125, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            font: {
+                                family: 'Inter',
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            font: {
+                                family: 'Inter'
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Role Selector Interaction
+        document.querySelectorAll('.role-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update day preview based on role
+                const role = this.textContent;
+                updateDayPreview(role);
+            });
+        });
+
+        function updateDayPreview(role) {
+            const dayPreview = document.querySelector('.day-preview');
+            const schedules = {
+                'Product Manager': [
+                    { time: '9:00 AM', activity: 'Stand-up meeting with engineering team' },
+                    { time: '10:30 AM', activity: 'User research session - interviewing customers' },
+                    { time: '2:00 PM', activity: 'Strategy session with leadership' },
+                    { time: '4:30 PM', activity: 'Feature prioritization workshop' }
+                ],
+                'Creative Lead': [
+                    { time: '9:00 AM', activity: 'Design review with team' },
+                    { time: '11:00 AM', activity: 'Client presentation of concepts' },
+                    { time: '2:30 PM', activity: 'Mentoring junior designers' },
+                    { time: '4:00 PM', activity: 'Creative brainstorming session' }
+                ],
+                'UX Director': [
+                    { time: '9:00 AM', activity: 'UX strategy meeting' },
+                    { time: '10:30 AM', activity: 'Cross-functional alignment' },
+                    { time: '1:30 PM', activity: 'Design system review' },
+                    { time: '3:30 PM', activity: 'Stakeholder presentation' }
+                ],
+                'Startup Founder': [
+                    { time: '8:00 AM', activity: 'Investor pitch preparation' },
+                    { time: '10:00 AM', activity: 'Product development check-in' },
+                    { time: '1:00 PM', activity: 'Customer discovery calls' },
+                    { time: '4:00 PM', activity: 'Team building session' }
+                ]
+            };
+
+            const schedule = schedules[role] || schedules['Product Manager'];
+            dayPreview.innerHTML = `
+                <h4 style="margin-bottom: 1rem; color: var(--deep-teal);">A Day as ${role}</h4>
+                ${schedule.map(item => `
+                    <div class="timeline-item">
+                        <span class="timeline-time">${item.time}</span>
+                        <span>${item.activity}</span>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Sample Data Toggle
+        let sampleDataLoaded = false;
+        function toggleSampleData() {
+            if (!sampleDataLoaded) {
+                // Load sample reflections
+                document.querySelectorAll('.prompt-input')[0].value = "This week, facilitating the cross-team workshop really energized me. Seeing different departments come together and share ideas made me realize how much I love creating collaborative spaces. The moment when marketing and engineering found common ground on the user journey - that was electric!";
+                
+                document.querySelectorAll('.prompt-input')[1].value = "I'm noticing that I get most challenged when I have to work in isolation for long periods. The pattern seems to be that after 2-3 days without meaningful collaboration, my motivation drops significantly. I think I need more peer interaction in my role.";
+                
+                // Update charts with sample data
+                energyRadar.data.datasets[0].data = [88, 95, 70, 92, 78, 72];
+                energyRadar.update();
+                
+                skillsChart.data.datasets[0].data = [88, 95, 85, 68, 90, 82];
+                skillsChart.update();
+                
+                timelineChart.data.datasets[0].data = [68, 73, 78, 85, 88, 93];
+                timelineChart.data.datasets[1].data = [63, 68, 75, 81, 85, 91];
+                timelineChart.update();
+                
+                // Add success animation
+                const button = document.querySelector('.sample-toggle');
+                button.innerHTML = '✓ Sample Data Loaded';
+                button.style.background = 'var(--gradient-primary)';
+                
+                sampleDataLoaded = true;
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add input focus effects
+        document.querySelectorAll('.prompt-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.boxShadow = '0 5px 20px rgba(93, 158, 145, 0.1)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+                this.parentElement.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
